@@ -336,7 +336,7 @@
                         <!-- Teacher Register Extra Fields (Requires Teacher Secret Code for Security) -->
                         <div id="tchEmailRegisterFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input type="text" id="tchRegNameInput" placeholder="ឈ្មោះគ្រូបង្រៀន (ឧ. លោកគ្រូ ឃុត ច័ន្ទនុត)" class="gate-input px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-400">
-                            <input type="password" id="tchRegSecretInput" placeholder="លេខកូដបញ្ជាក់សិទ្ធិគ្រូ (លំនាំដើម 123456)" class="gate-input px-3 py-2.5 rounded-xl bg-slate-950 border border-amber-500/50 text-white font-mono-code text-sm focus:outline-none focus:border-emerald-400">
+                            <input type="password" id="tchRegSecretInput" placeholder="គណនីគ្រូត្រូវកំណត់សិទ្ធិដោយ Admin" class="gate-input px-3 py-2.5 rounded-xl bg-slate-950 border border-amber-500/50 text-white font-mono-code text-sm focus:outline-none focus:border-emerald-400">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -362,22 +362,22 @@
                                 <i class="fa-solid fa-key text-base"></i>
                             </div>
                             <div class="text-xs text-slate-300 leading-relaxed">
-                                <p class="font-bold text-white text-sm">២. ចូលរហ័សដោយលេខសម្ងាត់គ្រូបង្រៀន (Quick Admin Passcode)</p>
-                                <p class="mt-0.5 text-slate-400">សម្រាប់គ្រូបង្រៀនចូលគ្រប់គ្រងពិន្ទុ និងបញ្ជីឈ្មោះសិស្សគ្រប់ថ្នាក់ (<strong class="text-emerald-300">ថ្នាក់ទី៧ ដល់ ទី១២</strong>) ដោយផ្ទាល់។</p>
+                                <p class="font-bold text-white text-sm">២. ការចូលដោយលេខសម្ងាត់ចាស់ (បានបិទ)</p>
+                                <p class="mt-0.5 text-slate-400">គ្រូបង្រៀនត្រូវប្រើ Email ដែល Admin បានផ្ទៀងផ្ទាត់ និងផ្ដល់សិទ្ធិ Teacher នៅ Firebase។</p>
                             </div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2.5">
                             <div class="relative flex-1">
                                 <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none z-30"></i>
-                                <input type="password" id="gateTeacherPassInput" autocomplete="off" inputmode="numeric" onkeydown="if(event.key==='Enter') handleTeacherGateLogin()" placeholder="សូមវាយបញ្ចូលលេខសម្ងាត់គ្រូ..." class="gate-input w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/50 text-white font-mono-code focus:outline-none focus:border-emerald-400">
+                                <input type="password" id="gateTeacherPassInput" autocomplete="off" inputmode="numeric" onkeydown="if(event.key==='Enter') handleTeacherGateLogin()" placeholder="ប្រើការចូលដោយ Email ខាងលើ" disabled class="gate-input w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/50 text-white font-mono-code focus:outline-none focus:border-emerald-400">
                                 <button type="button" onclick="togglePasswordVisibility('gateTeacherPassInput', 'gateEyeIcon')" class="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1.5 z-30" title="បង្ហាញ / លាក់លេខសម្ងាត់">
                                     <i id="gateEyeIcon" class="fa-regular fa-eye"></i>
                                 </button>
                             </div>
-                            <button type="button" onclick="handleTeacherGateLogin()" class="cursor-pointer px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+                            <button type="button" disabled aria-disabled="true" class="px-5 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 shrink-0 cursor-not-allowed">
                                 <i class="fa-solid fa-bolt"></i>
-                                <span>ចូលរហ័ស</span>
+                                <span>ប្រើ Email គ្រូ</span>
                             </button>
                         </div>
                         <p id="gateTeacherError" class="hidden text-xs text-rose-400 font-semibold flex items-center gap-1.5">
@@ -452,9 +452,9 @@
                     <span id="btnTeacherPreviewLabel">មើលដូចសិស្ស</span>
                 </button>
 
-                <button id="btnChangePasscode" onclick="openChangePasscodeModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition font-bold text-xs items-center gap-1.5" title="ប្ដូរលេខសម្ងាត់គ្រូបង្រៀន">
+                <button id="btnChangePasscode" onclick="openChangePasscodeModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition font-bold text-xs items-center gap-1.5" title="សិទ្ធិ Teacher ត្រូវកំណត់ដោយ Admin">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <span class="hidden sm:inline">ប្ដូរលេខសម្ងាត់</span>
+                    <span class="hidden sm:inline">សិទ្ធិ Teacher</span>
                 </button>
 
                 <button onclick="logoutToLoginGate()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 transition font-bold text-xs shadow-md shadow-rose-600/30 flex items-center gap-1.5 border border-rose-400/30 text-white">
@@ -602,6 +602,9 @@
                     </div>
 
                     <div id="teacherToolbarButtons" class="hidden items-center gap-1.5 flex-wrap">
+                        <button onclick="openStudentApprovalModal()" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1" title="បញ្ជាក់គណនីសិស្ស និងលេខកូដសិស្ស">
+                            <i class="fa-solid fa-user-check"></i><span>អនុម័តសិស្ស</span>
+                        </button>
                         <button onclick="addQuizColumn()" class="px-2.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs font-bold transition flex items-center gap-1" title="បន្ថែមប្រអប់ពិន្ទុ Quiz">
                             <i class="fa-solid fa-plus-circle text-cyan-600"></i>
                             <span>+Quiz</span>
@@ -1388,6 +1391,25 @@
         </div>
     </div>
 
+    <!-- OWNER ONLY: APPROVE STUDENT EMAIL ACCOUNTS -->
+    <div id="studentApprovalModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-3 sm:p-5 no-print">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-bold text-slate-900">អនុម័តគណនីសិស្ស</h3>
+                    <p class="text-xs text-slate-500 mt-1">ពិនិត្យថ្នាក់ និងលេខកូដឱ្យត្រូវនឹងបញ្ជីឈ្មោះ មុនអនុញ្ញាតឱ្យមើលពិន្ទុផ្ទាល់ខ្លួន។</p>
+                </div>
+                <button onclick="closeStudentApprovalModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="studentApprovalList" class="p-4 overflow-y-auto space-y-2">
+                <div class="py-8 text-center text-slate-400 text-sm">កំពុងទាញបញ្ជីគណនីសិស្ស...</div>
+            </div>
+            <div class="p-4 border-t border-slate-200 flex justify-end">
+                <button onclick="closeStudentApprovalModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">បិទ</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Custom Toast Notification -->
     <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 no-print">
         <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -1395,11 +1417,12 @@
     </div>
 
     <!-- ================= END OF PART 1 (50%) — PASTE PART 2 BELOW ================= -->
+
 <!-- ==================================================================== -->
     <!-- PART 2 (50%): COMPLETE JAVASCRIPT, FIREBASE AUTH, RESOURCES & QUIZZES -->
     <!-- ==================================================================== -->
     <script type="module">
-        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import {
             getAuth,
             signInAnonymously,
@@ -1407,51 +1430,42 @@
             createUserWithEmailAndPassword,
             signInWithEmailAndPassword,
             signOut
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
         import {
             getFirestore,
             doc,
             getDoc,
+            getDocs,
             setDoc,
+            updateDoc,
+            addDoc,
             deleteDoc,
             collection,
             onSnapshot,
-            runTransaction
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+            runTransaction,
+            query,
+            where
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
         // ====================================================================
-        // FIREBASE CONFIG (CONNECTED TO PROJECT: edukhmer-grade)
+        // FIREBASE CONFIG (CONNECTED TO PROJECT: khoutchannoutclass20262027)
         // ====================================================================
         const CUSTOM_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyBFbgrQj-PSgEwiOszJO9G839PWURLpon8",
-            authDomain: "edukhmer-grade.firebaseapp.com",
-            databaseURL: "https://edukhmer-grade-default-rtdb.firebaseio.com",
-            projectId: "edukhmer-grade",
-            storageBucket: "edukhmer-grade.firebasestorage.app",
-            messagingSenderId: "361822421408",
-            appId: "1:361822421408:web:96e4d82c2041b50b36e4c5",
-            measurementId: "G-20ZLLKP5L4"
+            apiKey: "AIzaSyDPazpKuRwS-o0xjQG4od5ZPHUvHDvY51o",
+            authDomain: "khoutchannoutclass20262027.firebaseapp.com",
+            databaseURL: "https://khoutchannoutclass20262027-default-rtdb.firebaseio.com",
+            projectId: "khoutchannoutclass20262027",
+            storageBucket: "khoutchannoutclass20262027.firebasestorage.app",
+            messagingSenderId: "670829845293",
+            appId: "1:670829845293:web:3625240375647ffe8d91a4",
+            measurementId: "G-Q7PV952N6L"
         };
 
-        const DEFAULT_TEACHER_PASS = "123456";
-        const CUSTOM_PASS_STORAGE_KEY = "EDUKHMER_CUSTOM_TEACHER_PASS";
-        const LOCAL_CACHE_KEY = "EDUKHMER_SMARTGRADE_CACHE_V9";
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'edukhmer-smartgrade-pro';
-
-        let cloudTeacherPass = null;
-
-        function getActiveTeacherPass() {
-            if (cloudTeacherPass) return String(cloudTeacherPass).trim();
-            try {
-                const localSaved = localStorage.getItem(CUSTOM_PASS_STORAGE_KEY);
-                if (localSaved && localSaved.trim().length >= 4) return localSaved.trim();
-            } catch (e) {}
-            return DEFAULT_TEACHER_PASS;
-        }
-
-        function checkTeacherPasscode(inputPass) {
-            return String(inputPass || "").trim() === getActiveTeacherPass();
-        }
+        // Spark/no-billing edition: Owner/Teacher access is enforced by Firestore Rules.
+        // The fixed owner email is also recognized in the UI; never trust client UI as security.
+        const OWNER_EMAIL = 'khoutchannout778@gmail.com';
+        const LOCAL_CACHE_KEY = "EDUKHMER_SMARTGRADE_CACHE_V10";
+        const appId = 'edukhmer-smartgrade-pro';
 
         // ====================================================================
         // ACADEMIC CONSTANTS & DEFAULT SAMPLES
@@ -1605,11 +1619,13 @@
         let auth = null;
         let cloudConnected = false;
         let cloudServerReady = false;
+        let cloudTeacherAccess = false;
         let rosterServerReady = false;
         let scoreServerReady = false;
         let settingsServerReady = false;
         let rosterMigrationDone = false;
         let scoreMigrationDone = false;
+        let studentViewMigrationDone = false;
         let cloudUnsubscribers = [];
         let pendingDeleteStudentId = null;
 
@@ -1623,6 +1639,7 @@
             role: 'student',
             authMethod: 'guest',
             userEmail: '',
+            studentProfileVerified: false,
             teacherName: 'គ្រូបង្រៀន',
             teacherStudentPreview: false,
             studentModeType: 'normal',
@@ -1644,7 +1661,35 @@
         };
 
         function isEffectiveTeacher() {
-            return appState.role === 'teacher' && !appState.teacherStudentPreview;
+            return (appState.role === 'teacher' || cloudTeacherAccess) && !appState.teacherStudentPreview;
+        }
+
+        function isOwnerAccount(user = auth?.currentUser) {
+            return !!user?.email && user.email.toLowerCase() === OWNER_EMAIL;
+        }
+
+        // Remove stale teacher-wide quiz results and historical answer keys from a
+        // browser cache before a non-teacher session renders its student views.
+        function stripQuizAnswerKeysForStudent() {
+            appState.quizzes = (appState.quizzes || []).map((quiz) => {
+                if (String(quiz.id || '').startsWith('quiz_sample_')) return quiz;
+                return {
+                    ...quiz,
+                    questions: Array.isArray(quiz.questions)
+                        ? quiz.questions.map(({ q, options }) => ({ q, options }))
+                        : []
+                };
+            });
+        }
+
+        function sanitizeStudentCache() {
+            // Shared grade-wide records contain other students' personal data.
+            // Student sessions only render their own private score-view documents.
+            appState.rosters = {};
+            appState.scores = {};
+            appState.quizSubmissions = [];
+            stripQuizAnswerKeysForStudent();
+            saveToLocalCache();
         }
 
         function escapeHTML(str) {
@@ -1736,7 +1781,7 @@
                 'auth/invalid-email': 'ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវទេ!',
                 'auth/unauthorized-domain': 'Domain មិនទាន់បានបន្ថែមក្នុង Authorized domains នៃ Firebase',
                 'auth/network-request-failed': 'បណ្តាញអ៊ីនធឺណិតមានបញ្ហា',
-                'permission-denied': 'Firestore Security Rules បានបដិសេធសិទ្ធិ'
+                'permission-denied': 'Firestore Security Rules បានបដិសេធសិទ្ធិ',
             };
             return known[code] || `${code}: ${String(err?.message || '').slice(0, 120)}`;
         }
@@ -1831,26 +1876,48 @@
             });
         }
 
+        async function migrateStudentScoreViewsFromGradebooks() {
+            if (!cloudTeacherAccess || !db) return;
+            const usersSnapshot = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'users'));
+            const writes = [];
+            usersSnapshot.forEach(userDoc => {
+                const profile = userDoc.data();
+                if (profile.role !== 'student' || profile.verified !== true || !profile.gradeId || !profile.studentCode) return;
+                const gradeId = profile.gradeId;
+                const code = String(profile.studentCode).toUpperCase();
+                const rosterStudent = (appState.rosters[gradeId] || []).find(st => String(st.id).toUpperCase() === code);
+                if (!rosterStudent) return;
+                for (const scoreDoc of Object.values(appState.scores)) {
+                    if (scoreDoc.gradeId !== gradeId) continue;
+                    const score = scoreDoc.records?.[code];
+                    if (!score) continue;
+                    const viewId = `${userDoc.id}_${gradeId}_${scoreDoc.monthId}`;
+                    writes.push(setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'studentScoreViews', viewId), {
+                        uid: userDoc.id, gradeId, monthId: scoreDoc.monthId, studentCode: code,
+                        studentName: rosterStudent.name || profile.name || 'សិស្ស', gender: rosterStudent.gender || '',
+                        quizCount: scoreDoc.quizCount || 4, score, updatedAt: Date.now()
+                    }));
+                }
+            });
+            for (let i = 0; i < writes.length; i += 400) await Promise.all(writes.slice(i, i + 400));
+        }
+
         async function initFirebaseCloudSync() {
             try {
                 cloudConnected = false;
                 cloudServerReady = false;
                 rosterServerReady = false;
                 scoreServerReady = false;
-                settingsServerReady = false;
+                settingsServerReady = true;
                 rosterMigrationDone = false;
                 scoreMigrationDone = false;
-
+                studentViewMigrationDone = false;
                 cloudUnsubscribers.forEach(u => { try { u(); } catch (e) {} });
                 cloudUnsubscribers = [];
 
                 setSyncStatus('connecting', 'កំពុងភ្ជាប់ Firebase Cloud...');
-                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-                    ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
-                    : CUSTOM_FIREBASE_CONFIG;
-
                 const existingApp = getApps().find(item => item.name === '[DEFAULT]');
-                const app = existingApp || initializeApp(firebaseConfig);
+                const app = existingApp || initializeApp(CUSTOM_FIREBASE_CONFIG);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
@@ -1859,94 +1926,162 @@
                 } else if (!auth.currentUser) {
                     await signInAnonymously(auth);
                 }
+                if (!auth.currentUser) throw new Error('Firebase Authentication did not return a signed-in user.');
+
+                let profile = {};
+                if (!auth.currentUser.isAnonymous) {
+                    const profileSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', auth.currentUser.uid));
+                    profile = profileSnap.exists() ? profileSnap.data() : {};
+                }
+                cloudTeacherAccess = isOwnerAccount() || ['teacher', 'admin'].includes(String(profile.role || '').toLowerCase());
+
+                if (cloudTeacherAccess) {
+                    if (appState.role !== 'teacher' || appState.authMethod !== 'email') {
+                        completeTeacherEmailLogin({ ...profile, email: auth.currentUser.email || profile.email || OWNER_EMAIL });
+                    }
+                } else if (!auth.currentUser.isAnonymous && profile.role === 'student') {
+                    if (appState.role !== 'student' || appState.authMethod !== 'email') {
+                        completeStudentEmailLogin({ ...profile, email: auth.currentUser.email || profile.email });
+                    }
+                } else {
+                    sanitizeStudentCache();
+                }
 
                 cloudConnected = true;
+                settingsServerReady = true;
 
-                // 1. Settings Listener
-                const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'authConfig');
-                cloudUnsubscribers.push(onSnapshot(settingsDoc, { includeMetadataChanges: true }, (snap) => {
-                    if (snap.exists() && snap.data().teacherPasscode) cloudTeacherPass = snap.data().teacherPasscode;
-                    if (!snap.metadata.fromCache) settingsServerReady = true;
-                    updateCloudLiveStatus();
-                }, err => reportCloudError('settings', err)));
+                if (cloudTeacherAccess) {
+                    // Teacher/Admin only: grade-wide rosters and gradebooks are private.
+                    const rostersCol = collection(db, 'artifacts', appId, 'public', 'data', 'rosters');
+                    cloudUnsubscribers.push(onSnapshot(rostersCol, { includeMetadataChanges: true }, async (snapshot) => {
+                        const existingIds = new Set();
+                        snapshot.forEach(docSnap => {
+                            existingIds.add(docSnap.id);
+                            const data = docSnap.data();
+                            if (data && Array.isArray(data.students)) appState.rosters[docSnap.id] = data.students;
+                        });
+                        if (!snapshot.metadata.fromCache && !rosterMigrationDone) {
+                            try { await migrateMissingRosterDocs(existingIds); }
+                            catch (migrationError) { reportCloudError('migrate rosters', migrationError); }
+                            rosterMigrationDone = true;
+                        }
+                        if (!snapshot.metadata.fromCache) rosterServerReady = true;
+                        if (rosterServerReady && scoreServerReady && !studentViewMigrationDone) {
+                            studentViewMigrationDone = true;
+                            try { await migrateStudentScoreViewsFromGradebooks(); }
+                            catch (viewError) { console.warn('[SmartGrade Pro] Student score-view migration:', viewError); }
+                        }
+                        saveToLocalCache(); safeRefreshViews(); updateCloudLiveStatus();
+                    }, err => reportCloudError('rosters', err)));
 
-                // 2. Rosters Listener
-                const rostersCol = collection(db, 'artifacts', appId, 'public', 'data', 'rosters');
-                cloudUnsubscribers.push(onSnapshot(rostersCol, { includeMetadataChanges: true }, async (snapshot) => {
-                    const existingIds = new Set();
-                    snapshot.forEach(docSnap => {
-                        existingIds.add(docSnap.id);
-                        const data = docSnap.data();
-                        if (data && Array.isArray(data.students)) appState.rosters[docSnap.id] = data.students;
-                    });
-                    if (!snapshot.metadata.fromCache && !rosterMigrationDone) {
-                        await migrateMissingRosterDocs(existingIds);
-                        rosterMigrationDone = true;
-                    }
-                    if (!snapshot.metadata.fromCache) rosterServerReady = true;
-                    saveToLocalCache();
-                    safeRefreshViews();
-                    updateCloudLiveStatus();
-                }, err => reportCloudError('rosters', err)));
-
-                // 3. Scores Listener
-                const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'scores');
-                cloudUnsubscribers.push(onSnapshot(scoresCol, { includeMetadataChanges: true }, async (snapshot) => {
-                    const existingScoreKeys = new Set();
-                    snapshot.forEach(docSnap => {
-                        existingScoreKeys.add(docSnap.id);
-                        const data = docSnap.data();
-                        if (data) {
-                            appState.scores[docSnap.id] = {
+                    const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'scores');
+                    cloudUnsubscribers.push(onSnapshot(scoresCol, { includeMetadataChanges: true }, async (snapshot) => {
+                        const existingKeys = new Set();
+                        snapshot.forEach(docSnap => {
+                            existingKeys.add(docSnap.id);
+                            const data = docSnap.data();
+                            if (data) appState.scores[docSnap.id] = {
                                 gradeId: data.gradeId, monthId: data.monthId,
                                 quizCount: data.quizCount || 4, records: data.records || {}
                             };
+                        });
+                        if (!snapshot.metadata.fromCache && !scoreMigrationDone) {
+                            try { await migrateMissingScoreDocs(existingKeys); }
+                            catch (migrationError) { reportCloudError('migrate scores', migrationError); }
+                            scoreMigrationDone = true;
                         }
-                    });
-                    if (!snapshot.metadata.fromCache && !scoreMigrationDone) {
-                        await migrateMissingScoreDocs(existingScoreKeys);
-                        scoreMigrationDone = true;
-                    }
-                    if (!snapshot.metadata.fromCache) scoreServerReady = true;
-                    saveToLocalCache();
-                    safeRefreshViews();
-                    updateCloudLiveStatus();
-                }, err => reportCloudError('scores', err)));
+                        if (!snapshot.metadata.fromCache) scoreServerReady = true;
+                        if (rosterServerReady && scoreServerReady && !studentViewMigrationDone) {
+                            studentViewMigrationDone = true;
+                            try { await migrateStudentScoreViewsFromGradebooks(); }
+                            catch (viewError) { console.warn('[SmartGrade Pro] Student score-view migration:', viewError); }
+                        }
+                        saveToLocalCache(); safeRefreshViews(); updateCloudLiveStatus();
+                    }, err => reportCloudError('scores', err)));
+                } else {
+                    // Students can read only their own score view, never a whole-class roster/gradebook.
+                    const uid = auth.currentUser.uid;
+                    const ownViews = query(
+                        collection(db, 'artifacts', appId, 'public', 'data', 'studentScoreViews'),
+                        where('uid', '==', uid)
+                    );
+                    cloudUnsubscribers.push(onSnapshot(ownViews, (snapshot) => {
+                        appState.rosters = {};
+                        appState.scores = {};
+                        snapshot.forEach(docSnap => {
+                            const view = docSnap.data();
+                            const gradeId = view.gradeId;
+                            const monthId = view.monthId;
+                            const code = String(view.studentCode || '').toUpperCase();
+                            if (!gradeId || !monthId || !code) return;
+                            appState.rosters[gradeId] = [{ id: code, name: view.studentName || appState.loggedInStudentName || 'សិស្ស', gender: view.gender || '' }];
+                            appState.scores[`${gradeId}_${monthId}`] = {
+                                gradeId, monthId, quizCount: view.quizCount || 4,
+                                records: { [code]: view.score || { quizzes: [], homework: 0, monthly: 0 } }
+                            };
+                        });
+                        const grade = appState.loggedInStudentGrade || appState.activeGrade || 'G7';
+                        appState.activeGrade = grade;
+                        if (!appState.rosters[grade]) appState.rosters[grade] = [];
+                        rosterServerReady = true; scoreServerReady = true;
+                        saveToLocalCache(); safeRefreshViews(); updateCloudLiveStatus();
+                    }, err => reportCloudError('student score view', err)));
+                    rosterMigrationDone = true; scoreMigrationDone = true;
+                }
 
-                // 4. Learning Resources Listener (NEW)
+                // Public teaching resources and quizzes contain no private grade data or answer keys.
                 const resourcesCol = collection(db, 'artifacts', appId, 'public', 'data', 'resources');
-                cloudUnsubscribers.push(onSnapshot(resourcesCol, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
-                    if (list.length > 0) {
-                        appState.resources = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        saveToLocalCache();
-                        safeRefreshViews();
-                    }
-                }, err => console.warn('Resources listener:', err)));
+                cloudUnsubscribers.push(onSnapshot(resourcesCol, snapshot => {
+                    const list = []; snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    appState.resources = list.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    saveToLocalCache(); safeRefreshViews();
+                }, err => console.warn('[SmartGrade Pro] Resources listener:', err)));
 
-                // 5. Quizzes Listener (NEW)
                 const quizzesCol = collection(db, 'artifacts', appId, 'public', 'data', 'quizzes');
-                cloudUnsubscribers.push(onSnapshot(quizzesCol, (snapshot) => {
+                const visibleQuizzesQuery = cloudTeacherAccess ? quizzesCol : query(quizzesCol, where('secureVersion', '==', 2));
+                cloudUnsubscribers.push(onSnapshot(visibleQuizzesQuery, async snapshot => {
                     const list = [];
-                    snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
-                    if (list.length > 0) {
-                        appState.quizzes = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        saveToLocalCache();
-                        safeRefreshViews();
+                    for (const d of snapshot.docs) {
+                        const data = d.data();
+                        const questions = Array.isArray(data.questions) ? data.questions : [];
+                        const hasLegacyAnswers = questions.some(q => Number.isInteger(q.answer));
+                        if (cloudTeacherAccess && hasLegacyAnswers) {
+                            const answers = questions.map(q => Number.isInteger(q.answer) ? q.answer : 0);
+                            const publicQuestions = questions.map(({q, options}) => ({q, options}));
+                            try {
+                                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizAnswerKeys', d.id), {
+                                    quizId: d.id, answers, migratedAt: Date.now(), migratedByUid: auth.currentUser.uid
+                                }, { merge: true });
+                                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizzes', d.id), {
+                                    ...data, secureVersion: 2, questions: publicQuestions
+                                }, { merge: true });
+                                list.push({ id: d.id, ...data, secureVersion: 2, questions: publicQuestions });
+                            } catch (migrationError) {
+                                console.error('[SmartGrade Pro] Legacy quiz answer-key migration:', migrationError);
+                                list.push({ id: d.id, ...data, questions: publicQuestions });
+                            }
+                        } else {
+                            list.push({ id: d.id, ...data });
+                        }
                     }
-                }, err => console.warn('Quizzes listener:', err)));
+                    appState.quizzes = list.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    if (!cloudTeacherAccess) stripQuizAnswerKeysForStudent();
+                    saveToLocalCache(); safeRefreshViews();
+                }, err => console.warn('[SmartGrade Pro] Quizzes listener:', err)));
 
-                // 6. Quiz Submissions Listener (NEW)
-                const subsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quizSubmissions');
-                cloudUnsubscribers.push(onSnapshot(subsCol, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
-                    appState.quizSubmissions = list.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
-                    saveToLocalCache();
-                    safeRefreshViews();
-                }, err => console.warn('Quiz submissions listener:', err)));
+                // Submissions are read directly under Firestore Rules: teacher sees all,
+                // student query is constrained to their own UID.
+                const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quizSubmissions');
+                const submissionsQuery = cloudTeacherAccess
+                    ? submissionsCol
+                    : query(submissionsCol, where('studentUid', '==', auth.currentUser.uid));
+                cloudUnsubscribers.push(onSnapshot(submissionsQuery, snapshot => {
+                    appState.quizSubmissions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a,b) => Number(b.submittedAt || 0) - Number(a.submittedAt || 0));
+                    saveToLocalCache(); safeRefreshViews();
+                }, err => console.warn('[SmartGrade Pro] Quiz submissions listener:', err)));
 
+                updateCloudLiveStatus();
             } catch (err) {
                 reportCloudError('ចាប់ផ្ដើម Firebase', err);
             }
@@ -1975,6 +2110,25 @@
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'scores', key), {
                     gradeId, monthId, quizCount: scoreDoc.quizCount || 4, records: scoreDoc.records || {}, updatedAt: Date.now()
                 });
+                // Materialize one private document per registered student. A student can
+                // read only documents whose uid equals their authenticated Firebase UID.
+                const usersSnapshot = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'users'));
+                const roster = appState.rosters[gradeId] || [];
+                const writes = [];
+                usersSnapshot.forEach(userDoc => {
+                    const profile = userDoc.data();
+                    if (profile.role !== 'student' || profile.verified !== true || profile.gradeId !== gradeId || !profile.studentCode) return;
+                    const studentCode = String(profile.studentCode).toUpperCase();
+                    const student = roster.find(item => String(item.id).toUpperCase() === studentCode);
+                    const ownScore = scoreDoc.records?.[studentCode];
+                    if (!student || !ownScore) return;
+                    writes.push(setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'studentScoreViews', `${userDoc.id}_${key}`), {
+                        uid: userDoc.id, gradeId, monthId, studentCode,
+                        studentName: student.name || profile.name || 'សិស្ស', gender: student.gender || '',
+                        quizCount: scoreDoc.quizCount || 4, score: ownScore, updatedAt: Date.now()
+                    }));
+                });
+                await Promise.all(writes);
                 if (cloudServerReady) setSyncStatus('live');
             } catch (e) { reportCloudError('រក្សាទុកពិន្ទុ', e); }
         }
@@ -2028,7 +2182,7 @@
         };
 
         window.handleStudentEmailAuth = async function() {
-            const email = document.getElementById('stuEmailInput').value.trim();
+            const email = document.getElementById('stuEmailInput').value.trim().toLowerCase();
             const pass = document.getElementById('stuEmailPassInput').value;
             const errEl = document.getElementById('gateStudentEmailError');
             errEl.classList.add('hidden');
@@ -2062,16 +2216,19 @@
                         email: email,
                         gradeId: gradeId,
                         studentCode: stuCode,
+                        verified: false,
                         createdAt: Date.now()
                     });
-                    completeStudentEmailLogin({ name: fullName, email, gradeId, studentCode: stuCode });
-                    showToast(`បង្កើតគណនីសិស្ស ${fullName} ដោយជោគជ័យ!`);
+                    completeStudentEmailLogin({ name: fullName, email, gradeId, studentCode: stuCode, verified: false });
+                    await initFirebaseCloudSync();
+                    showToast(`បង្កើតគណនីសិស្ស ${fullName} រួចរាល់។ សូមរង់ចាំគ្រូបញ្ជាក់លេខកូដសិស្ស។`);
                 } else {
                     userCred = await signInWithEmailAndPassword(auth, email, pass);
                     const profSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid));
                     const prof = profSnap.exists() ? profSnap.data() : { name: email.split('@')[0], email, gradeId: 'G7', studentCode: '' };
                     completeStudentEmailLogin(prof);
-                    showToast(`សូមស្វាគមន៍ការត្រឡប់មកវិញ ${prof.name}!`);
+                    await initFirebaseCloudSync();
+                    showToast(prof.verified === true ? `សូមស្វាគមន៍ការត្រឡប់មកវិញ ${prof.name}!` : `សូមស្វាគមន៍ ${prof.name}! គណនីកំពុងរង់ចាំគ្រូបញ្ជាក់លេខកូដសិស្ស។`);
                 }
             } catch (err) {
                 errEl.textContent = firebaseErrorSummary(err);
@@ -2080,10 +2237,12 @@
         };
 
         function completeStudentEmailLogin(prof) {
+            sanitizeStudentCache();
             appState.isAuthenticated = true;
             appState.role = 'student';
             appState.authMethod = 'email';
             appState.userEmail = prof.email || '';
+            appState.studentProfileVerified = prof.verified === true;
             appState.teacherStudentPreview = false;
             appState.studentModeType = prof.studentCode ? 'personal' : 'normal';
             appState.loggedInStudentCode = prof.studentCode || '';
@@ -2099,58 +2258,38 @@
         }
 
         window.handleTeacherEmailAuth = async function() {
-            const email = document.getElementById('tchEmailInput').value.trim();
+            const email = document.getElementById('tchEmailInput').value.trim().toLowerCase();
             const pass = document.getElementById('tchEmailPassInput').value;
             const errEl = document.getElementById('gateTeacherEmailError');
             errEl.classList.add('hidden');
-
             if (!email || !pass) {
-                errEl.textContent = "សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់គ្រូ!";
-                errEl.classList.remove('hidden');
-                return;
+                errEl.textContent = 'សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់គ្រូ!';
+                errEl.classList.remove('hidden'); return;
             }
             if (!auth || !db) {
-                errEl.textContent = "កំពុងភ្ជាប់ Firebase សូមរង់ចាំបន្តិច...";
-                errEl.classList.remove('hidden');
-                return;
+                errEl.textContent = 'កំពុងភ្ជាប់ Firebase សូមព្យាយាមម្ដងទៀត។';
+                errEl.classList.remove('hidden'); return;
             }
-
+            if (emailAuthMode.teacher === 'register') {
+                errEl.textContent = 'សម្រាប់គម្រោង Spark មានតែ Owner ប៉ុណ្ណោះដែលអាចជាគ្រូ Admin ដំបូង។ សូមចូលដោយគណនី Owner ដែលមានស្រាប់។';
+                errEl.classList.remove('hidden'); return;
+            }
             try {
-                let userCred;
-                if (emailAuthMode.teacher === 'register') {
-                    const tchName = document.getElementById('tchRegNameInput').value.trim();
-                    const secret = document.getElementById('tchRegSecretInput').value.trim();
-                    if (!tchName) {
-                        errEl.textContent = "សូមបញ្ចូលឈ្មោះគ្រូបង្រៀន!";
-                        errEl.classList.remove('hidden');
-                        return;
-                    }
-                    if (!checkTeacherPasscode(secret)) {
-                        errEl.textContent = "លេខកូដបញ្ជាក់សិទ្ធិគ្រូមិនត្រឹមត្រូវទេ!";
-                        errEl.classList.remove('hidden');
-                        return;
-                    }
-                    userCred = await createUserWithEmailAndPassword(auth, email, pass);
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid), {
-                        role: 'teacher',
-                        name: tchName,
-                        email: email,
-                        createdAt: Date.now()
-                    });
-                    completeTeacherEmailLogin({ name: tchName, email });
-                    showToast(`បង្កើតគណនីគ្រូ ${tchName} ដោយជោគជ័យ!`);
-                } else {
-                    userCred = await signInWithEmailAndPassword(auth, email, pass);
-                    const profSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid));
-                    if (profSnap.exists() && profSnap.data().role !== 'teacher') {
-                        errEl.textContent = "អ៊ីមែលនេះជាគណនីសិស្ស មិនមែនគណនីគ្រូបង្រៀនទេ!";
-                        errEl.classList.remove('hidden');
-                        return;
-                    }
-                    const prof = profSnap.exists() ? profSnap.data() : { name: email.split('@')[0], email };
-                    completeTeacherEmailLogin(prof);
-                    showToast(`សូមស្វាគមន៍ ${prof.name}!`);
+                const userCred = await signInWithEmailAndPassword(auth, email, pass);
+                const profileSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid));
+                const profile = profileSnap.exists() ? profileSnap.data() : {};
+                const trusted = email === OWNER_EMAIL || ['teacher', 'admin'].includes(String(profile.role || '').toLowerCase());
+                if (!trusted) {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    await initFirebaseCloudSync();
+                    errEl.textContent = 'គណនីនេះមិនទាន់ត្រូវបាន Owner អនុញ្ញាតជា Teacher ទេ។';
+                    errEl.classList.remove('hidden'); return;
                 }
+                cloudTeacherAccess = true;
+                completeTeacherEmailLogin({ ...profile, email: userCred.user.email || email, name: profile.name || email.split('@')[0] });
+                await initFirebaseCloudSync();
+                showToast(`សូមស្វាគមន៍ ${profile.name || email}!`);
             } catch (err) {
                 errEl.textContent = firebaseErrorSummary(err);
                 errEl.classList.remove('hidden');
@@ -2361,66 +2500,58 @@
         };
 
         window.publishNewQuiz = async function() {
-            if (!isEffectiveTeacher()) return;
+            if (!isEffectiveTeacher() || !db || !auth?.currentUser) return;
             const title = document.getElementById('qbTitleInput').value.trim();
-            const durationMin = Math.max(1, parseInt(document.getElementById('qbDurationInput').value, 10) || 15);
+            const durationMin = Math.max(1, Math.min(180, parseInt(document.getElementById('qbDurationInput').value, 10) || 15));
             const category = document.getElementById('qbCategorySelect').value;
             const targetSlot = parseInt(document.getElementById('qbTargetSlotSelect').value, 10) || 0;
-
-            if (!title) { showToast("សូមបញ្ចូលចំណងជើងវិញ្ញាសា Quiz!", true); return; }
-
+            if (!title) { showToast('សូមបញ្ចូលចំណងជើងវិញ្ញាសា Quiz!', true); return; }
             const questionEls = document.querySelectorAll('#qbQuestionsContainer .qb-item');
-            const questions = [];
+            const privateQuestions = [];
             questionEls.forEach(el => {
                 const qText = el.querySelector('.qb-q-text').value.trim();
-                const opts = [0, 1, 2, 3].map(i => el.querySelector(`.qb-opt-${i}`).value.trim());
-                const checkedRadio = el.querySelector('input[type="radio"]:checked');
-                const answer = checkedRadio ? parseInt(checkedRadio.value, 10) : 0;
-                if (qText && opts.some(Boolean)) {
-                    questions.push({ q: qText, options: opts.map((o, i) => o || `ជម្រើស ${i + 1}`), answer });
-                }
+                const opts = [0,1,2,3].map(i => el.querySelector(`.qb-opt-${i}`).value.trim());
+                const checked = el.querySelector('input[type="radio"]:checked');
+                const answer = checked ? parseInt(checked.value, 10) : 0;
+                if (qText && opts.some(Boolean)) privateQuestions.push({ q:qText, options:opts.map((o,i)=>o || `ជម្រើស ${i+1}`), answer });
             });
-
-            if (questions.length === 0) {
-                showToast("សូមបញ្ចូលសំណួរយ៉ាងតិច ១ សំណួរ!", true);
-                return;
-            }
-
-            const newQuiz = {
-                id: 'quiz_' + Date.now(),
-                gradeId: appState.activeGrade,
-                monthId: appState.activeMonth,
-                title,
-                category,
-                durationMin,
-                targetSlot,
-                questions,
-                createdBy: appState.teacherName || 'គ្រូបង្រៀន',
-                createdAt: Date.now()
+            if (!privateQuestions.length) { showToast('សូមបញ្ចូលសំណួរយ៉ាងតិច ១ សំណួរ!', true); return; }
+            const quizId = 'quiz_' + Date.now();
+            const publicQuiz = {
+                id: quizId, secureVersion: 2, gradeId: appState.activeGrade, monthId: appState.activeMonth,
+                title, category, durationMin, targetSlot,
+                questions: privateQuestions.map(({q,options}) => ({q,options})),
+                createdBy: appState.teacherName || 'គ្រូបង្រៀន', createdAt: Date.now()
             };
-
-            appState.quizzes.unshift(newQuiz);
-            saveToLocalCache();
-            window.closeQuizBuilderModal();
-            renderQuizzesView();
-
-            if (cloudConnected && db && auth?.currentUser) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizzes', newQuiz.id), newQuiz);
-                } catch (e) { reportCloudError('ផ្ញើវិញ្ញាសា Quiz', e); }
+            const answers = privateQuestions.map(q => q.answer);
+            try {
+                setSyncStatus('syncing', 'កំពុងរក្សាទុក Quiz និង Answer Key ឯកជន...');
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizAnswerKeys', quizId), {
+                    quizId, answers, createdAt: Date.now(), createdByUid: auth.currentUser.uid
+                });
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizzes', quizId), publicQuiz);
+                appState.quizzes.unshift(publicQuiz);
+                saveToLocalCache(); window.closeQuizBuilderModal(); renderQuizzesView();
+                setSyncStatus('live'); showToast(`បានបោះពុម្ពវិញ្ញាសា "${title}" ដោយជោគជ័យ!`);
+            } catch (err) {
+                console.error('[SmartGrade Pro] publish Quiz:', err);
+                showToast(firebaseErrorSummary(err), true);
             }
-            showToast(`បានផ្ញើវិញ្ញាសា "${title}" ទៅសិស្សដោយជោគជ័យ!`);
         };
 
         window.deleteQuizItem = async function(quizId) {
-            if (!isEffectiveTeacher()) return;
-            appState.quizzes = appState.quizzes.filter(q => q.id !== quizId);
-            saveToLocalCache();
-            renderQuizzesView();
-            if (cloudConnected && db && auth?.currentUser) {
-                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizzes', quizId)); } catch (e) {}
+            if (!isEffectiveTeacher() || !db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizzes', quizId));
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizAnswerKeys', quizId));
+                appState.quizzes = appState.quizzes.filter(q => q.id !== quizId);
+                appState.quizSubmissions = appState.quizSubmissions.filter(s => s.quizId !== quizId);
+                saveToLocalCache(); renderQuizzesView();
+                showToast('បានលុបវិញ្ញាសា Quiz និង Answer Key រួចរាល់!');
+            } catch (err) {
+                console.error('[SmartGrade Pro] delete Quiz:', err);
+                showToast(firebaseErrorSummary(err), true);
             }
-            showToast("បានលុបវិញ្ញាសា Quiz រួចរាល់!");
         };
 
         window.openQuizTakerModal = function(quizId) {
@@ -2498,60 +2629,98 @@
 
         window.submitQuizAnswers = async function() {
             if (!activeQuizSession) return;
-            const stuName = document.getElementById('qtStudentNameInput').value.trim();
-            const stuCode = document.getElementById('qtStudentCodeInput').value.trim().toUpperCase();
-            if (!stuName) { showToast("សូមបញ្ចូលឈ្មោះសិស្សមុនដាក់ស្នើចម្លើយ!", true); return; }
-
+            const stuNameInput = document.getElementById('qtStudentNameInput').value.trim();
+            const stuCodeInput = document.getElementById('qtStudentCodeInput').value.trim().toUpperCase();
+            if (!stuNameInput && !appState.loggedInStudentName) { showToast('សូមបញ្ចូលឈ្មោះសិស្សមុនដាក់ស្នើចម្លើយ!', true); return; }
             if (quizTimerInterval) clearInterval(quizTimerInterval);
 
-            const totalQ = activeQuizSession.questions.length;
-            let correctCount = 0;
-            activeQuizSession.questions.forEach((item, idx) => {
-                if (quizSelectedAnswers[idx] === item.answer) correctCount++;
-            });
-            const score100 = Math.round((correctCount / totalQ) * 10000) / 100;
+            const answers = activeQuizSession.questions.map((_, idx) =>
+                Number.isInteger(quizSelectedAnswers[idx]) ? quizSelectedAnswers[idx] : -1
+            );
 
-            const submission = {
-                id: 'sub_' + Date.now(),
-                quizId: activeQuizSession.id,
-                quizTitle: activeQuizSession.title,
-                gradeId: activeQuizSession.gradeId,
-                monthId: activeQuizSession.monthId || appState.activeMonth,
-                targetSlot: activeQuizSession.targetSlot || 0,
-                studentName: stuName,
-                studentCode: stuCode,
-                studentEmail: appState.userEmail || '',
-                correctCount,
-                totalQuestions: totalQ,
-                score: score100,
-                submittedAt: Date.now()
-            };
-
-            appState.quizSubmissions.unshift(submission);
-            saveToLocalCache();
-
-            if (cloudConnected && db && auth?.currentUser) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizSubmissions', submission.id), submission);
-                } catch (e) { reportCloudError('រក្សាទុកពិន្ទុ Quiz', e); }
+            // The bundled sample is a local demonstration only. Real quizzes are graded server-side.
+            if (String(activeQuizSession.id).startsWith('quiz_sample_')) {
+                let correctCount = 0;
+                activeQuizSession.questions.forEach((item, idx) => { if (answers[idx] === item.answer) correctCount++; });
+                const totalQ = activeQuizSession.questions.length;
+                const score100 = totalQ ? Math.round((correctCount / totalQ) * 10000) / 100 : 0;
+                const summaryEl = document.getElementById('qtResultSummary');
+                summaryEl.innerHTML = `<div class="text-xs font-bold text-amber-700">លទ្ធផលសាកល្បងក្នុងឧបករណ៍នេះ (មិនបានរក្សាទុកលើ Cloud)</div><div class="text-3xl font-extrabold font-mono-code">${score100.toFixed(2)} / 100</div><p class="text-xs">ឆ្លើយត្រូវ ${correctCount} / ${totalQ} សំណួរ</p>`;
+                summaryEl.classList.remove('hidden');
+                document.getElementById('qtSubmitBtn').classList.add('hidden');
+                return;
             }
 
-            const summaryEl = document.getElementById('qtResultSummary');
-            summaryEl.innerHTML = `
-                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">លទ្ធផលប្រឡង Quiz របស់អ្នក</div>
-                <div class="text-3xl font-extrabold font-mono-code ${score100 >= 50 ? 'text-emerald-600' : 'text-rose-600'}">${score100.toFixed(2)} / 100</div>
-                <p class="text-xs text-slate-700">ឆ្លើយត្រូវ <strong>${correctCount} / ${totalQ}</strong> សំណួរ • ពិន្ទុត្រូវបានរក្សាទុកលើ Cloud ដោយស្វ័យប្រវត្តិ!</p>
-            `;
-            summaryEl.classList.remove('hidden');
-            document.getElementById('qtSubmitBtn').classList.add('hidden');
-            renderQuizzesView();
-            showToast(`ប្រឡងរួចរាល់! អ្នកទទួលបាន ${score100.toFixed(2)} ពិន្ទុ`);
+            if (!cloudConnected || !db || !auth?.currentUser || auth.currentUser.isAnonymous) {
+                showToast('សូមចូលដោយគណនី Email សិស្សដែលបានចុះឈ្មោះ និងបញ្ជាក់ដោយគ្រូសិន។', true);
+                return;
+            }
+            try {
+                const profileSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', auth.currentUser.uid));
+                const profile = profileSnap.exists() ? profileSnap.data() : null;
+                if (!profile || profile.role !== 'student' || profile.verified !== true) {
+                    showToast('គណនីសិស្សនេះមិនទាន់ត្រូវបានគ្រូបញ្ជាក់ទេ។ សូមទាក់ទងគ្រូ។', true);
+                    return;
+                }
+                const quiz = activeQuizSession;
+                if (profile.gradeId !== quiz.gradeId) {
+                    showToast('វិញ្ញាសានេះមិនមែនសម្រាប់ថ្នាក់របស់គណនីអ្នកទេ។', true);
+                    return;
+                }
+                const submission = {
+                    studentUid: auth.currentUser.uid,
+                    studentEmail: auth.currentUser.email || '',
+                    studentName: String(profile.name || appState.loggedInStudentName || stuNameInput).slice(0,120),
+                    studentCode: String(profile.studentCode || '').slice(0,40),
+                    quizId: quiz.id, quizTitle: quiz.title,
+                    gradeId: quiz.gradeId, monthId: quiz.monthId,
+                    targetSlot: Number(quiz.targetSlot || 0),
+                    answers, totalQuestions: quiz.questions.length,
+                    score: null, correctCount: null, status: 'pending', submittedAt: Date.now()
+                };
+                const resultRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'quizSubmissions'), submission);
+                const result = { id: resultRef.id, ...submission };
+                appState.quizSubmissions.unshift(result); saveToLocalCache();
+                const summaryEl = document.getElementById('qtResultSummary');
+                summaryEl.innerHTML = `
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">បានដាក់ស្នើវិញ្ញាសាដោយជោគជ័យ</div>
+                    <div class="text-xl font-extrabold text-amber-700">រង់ចាំគ្រូពិនិត្យពិន្ទុ</div>
+                    <p class="text-xs text-slate-700">ចម្លើយត្រូវបានរក្សាទុកដោយសុវត្ថិភាព។ Answer Key មិនត្រូវបានបង្ហាញនៅលើគណនីសិស្សទេ។</p>`;
+                summaryEl.classList.remove('hidden');
+                document.getElementById('qtSubmitBtn').classList.add('hidden');
+                renderQuizzesView();
+                showToast('បានដាក់ស្នើ Quiz រួចរាល់។ រង់ចាំគ្រូពិនិត្យពិន្ទុ។');
+            } catch (err) {
+                console.error('[SmartGrade Pro] submit Quiz:', err);
+                showToast(firebaseErrorSummary(err), true);
+            }
         };
 
         window.syncQuizSubmissionToGradebook = async function(subId) {
             if (!isEffectiveTeacher()) return;
             const sub = appState.quizSubmissions.find(s => s.id === subId);
             if (!sub) return;
+
+            if (sub.score === null || sub.score === undefined || sub.status !== 'graded') {
+                try {
+                    const keySnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizAnswerKeys', sub.quizId));
+                    if (!keySnap.exists()) { showToast('រកមិនឃើញ Answer Key ឯកជនរបស់ Quiz នេះទេ។', true); return; }
+                    const key = keySnap.data().answers || [];
+                    const answers = Array.isArray(sub.answers) ? sub.answers : [];
+                    const total = Math.min(key.length, answers.length);
+                    let correctCount = 0;
+                    for (let i = 0; i < total; i++) if (Number(answers[i]) === Number(key[i])) correctCount++;
+                    const score = total ? Math.round((correctCount / key.length) * 10000) / 100 : 0;
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quizSubmissions', subId), {
+                        correctCount, totalQuestions: key.length, score, status: 'graded', gradedAt: Date.now(), gradedByUid: auth.currentUser.uid
+                    });
+                    sub.correctCount = correctCount; sub.totalQuestions = key.length; sub.score = score; sub.status = 'graded';
+                    saveToLocalCache(); renderQuizzesView();
+                } catch (gradeError) {
+                    console.error('[SmartGrade Pro] Grade submission:', gradeError);
+                    showToast(firebaseErrorSummary(gradeError), true); return;
+                }
+            }
 
             const roster = appState.rosters[sub.gradeId] || [];
             const matched = roster.find(s =>
@@ -2639,13 +2808,13 @@
                             <div class="text-[11px] text-slate-400 font-mono-code">${escapeHTML(s.studentCode || s.studentEmail || '-')}</div>
                         </td>
                         <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHTML(s.quizTitle)}</td>
-                        <td class="py-2.5 px-3 text-center font-mono-code font-bold text-slate-700">${s.correctCount}/${s.totalQuestions}</td>
-                        <td class="py-2.5 px-3 text-center font-mono-code font-extrabold ${s.score >= 50 ? 'text-emerald-600' : 'text-rose-600'}">${Number(s.score).toFixed(2)}</td>
+                        <td class="py-2.5 px-3 text-center font-mono-code font-bold text-slate-700">${s.status === 'graded' ? `${s.correctCount}/${s.totalQuestions}` : 'រង់ចាំ'}</td>
+                        <td class="py-2.5 px-3 text-center font-mono-code font-extrabold ${s.status === 'graded' ? (s.score >= 50 ? 'text-emerald-600' : 'text-rose-600') : 'text-amber-600'}">${s.status === 'graded' ? Number(s.score).toFixed(2) : '—'}</td>
                         <td class="py-2.5 px-3 text-center text-xs text-slate-500">${new Date(s.submittedAt).toLocaleString('km-KH')}</td>
                         ${isTeacher ? `
                             <td class="py-2.5 px-3 text-center">
                                 <button onclick="syncQuizSubmissionToGradebook('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold">
-                                    <i class="fa-solid fa-file-import mr-1"></i>ដាក់ចូល Quiz ${(s.targetSlot || 0) + 1}
+                                    <i class="fa-solid fa-file-import mr-1"></i>${s.status === 'graded' ? 'ដាក់ចូល' : 'កែពិន្ទុ'} Quiz ${(s.targetSlot || 0) + 1}
                                 </button>
                             </td>
                         ` : ''}
@@ -2658,7 +2827,9 @@
         // EVALUATION, RANKING & ORIGINAL CORE FUNCTIONS (100% PRESERVED)
         // ====================================================================
         function getCurrentRoster() {
-            if (!appState.rosters[appState.activeGrade]) appState.rosters[appState.activeGrade] = buildDefaultRoster(appState.activeGrade);
+            if (!appState.rosters[appState.activeGrade]) {
+                appState.rosters[appState.activeGrade] = isEffectiveTeacher() ? buildDefaultRoster(appState.activeGrade) : [];
+            }
             return appState.rosters[appState.activeGrade];
         }
 
@@ -2697,15 +2868,17 @@
                     id: stu.id, name: stu.name, gender: stu.gender, originalIndex: idx,
                     activeQuizzes, quizAvg: Math.round(quizAvg * 100) / 100, homework: hw, monthly,
                     totalScore: roundedTotal, grade: gradeInfo.grade, gradeLabelKm: gradeInfo.labelKm,
-                    gradeBadgeClass: gradeInfo.badgeClass, passed: gradeInfo.passed, rank: 1
+                    gradeBadgeClass: gradeInfo.badgeClass, passed: gradeInfo.passed, rank: isEffectiveTeacher() ? 1 : null
                 };
             });
 
-            const sortedByScore = [...evaluated].sort((a, b) => b.totalScore - a.totalScore);
-            sortedByScore.forEach((item, index) => {
-                item.rank = (index > 0 && Math.abs(item.totalScore - sortedByScore[index - 1].totalScore) < 0.001)
-                    ? sortedByScore[index - 1].rank : index + 1;
-            });
+            if (isEffectiveTeacher()) {
+                const sortedByScore = [...evaluated].sort((a, b) => b.totalScore - a.totalScore);
+                sortedByScore.forEach((item, index) => {
+                    item.rank = (index > 0 && Math.abs(item.totalScore - sortedByScore[index - 1].totalScore) < 0.001)
+                        ? sortedByScore[index - 1].rank : index + 1;
+                });
+            }
             return evaluated;
         }
 
@@ -2753,6 +2926,7 @@
         };
 
         window.handleNormalStudentGateLogin = function() {
+            sanitizeStudentCache();
             const selectedGrade = document.getElementById('gateNormalGradeSelect').value || 'G7';
             const gradeObj = GRADE_SHEETS.find(g => g.id === selectedGrade) || GRADE_SHEETS[0];
             appState.isAuthenticated = true;
@@ -2775,57 +2949,36 @@
         };
 
         window.handleStudentGateLogin = function() {
-            const rawCode = document.getElementById('gateStudentCodeInput').value.trim();
             const errEl = document.getElementById('gateStudentError');
-            const match = findStudentByCodeAcrossGrades(rawCode);
-            if (!match) { errEl.classList.remove('hidden'); return; }
-            errEl.classList.add('hidden');
-            appState.isAuthenticated = true;
-            appState.role = 'student';
-            appState.authMethod = 'code';
-            appState.userEmail = '';
-            appState.teacherStudentPreview = false;
-            appState.studentModeType = 'personal';
-            appState.loggedInStudentCode = match.student.id;
-            appState.loggedInStudentName = match.student.name;
-            appState.loggedInStudentGrade = match.gradeId;
-            appState.activeGrade = match.gradeId;
-            appState.selectedMobileStudentId = match.student.id;
-            if (appState.activeSubView === 'roster') appState.activeSubView = 'spreadsheet';
-            document.getElementById('initialLoginGate').classList.add('hidden');
-            updateRoleUI();
-            refreshAllViews();
-            showToast(`សូមស្វាគមន៍សិស្ស ${match.student.name} • ${match.gradeObj.nameKm}`);
+            errEl.textContent = 'ដើម្បីមើលពិន្ទុផ្ទាល់ខ្លួនដោយសុវត្ថិភាព សូមចូលដោយគណនី Email សិស្សដែលគ្រូបានបញ្ជាក់។ ការចូលដោយលេខកូដតែមួយត្រូវបានបិទ។';
+            errEl.classList.remove('hidden');
         };
 
         window.handleTeacherGateLogin = function() {
-            const inputEl = document.getElementById('gateTeacherPassInput');
             const errEl = document.getElementById('gateTeacherError');
-            if (!checkTeacherPasscode(inputEl ? inputEl.value : "")) {
-                errEl.classList.remove('hidden');
-                if (inputEl) inputEl.focus();
-                return;
-            }
-            errEl.classList.add('hidden');
-            appState.isAuthenticated = true;
-            appState.role = 'teacher';
-            appState.authMethod = 'passcode';
-            appState.userEmail = '';
-            appState.teacherName = 'គ្រូបង្រៀន';
-            appState.teacherStudentPreview = false;
-            document.getElementById('initialLoginGate').classList.add('hidden');
-            updateRoleUI();
-            refreshAllViews();
-            showToast("បានចូលប្រើប្រាស់ក្នុងនាមជាគ្រូបង្រៀនដោយជោគជ័យ!");
+            errEl.textContent = "ការចូលដោយលេខសម្ងាត់ចាស់ត្រូវបានបិទ។ សូមប្រើគណនី Email ដែល Admin បានផ្ដល់សិទ្ធិ Teacher។";
+            errEl.classList.remove('hidden');
         };
 
         window.logoutToLoginGate = async function() {
             if (appState.authMethod === 'email' && auth) {
-                try { await signOut(auth); await signInAnonymously(auth); } catch (e) {}
+                try {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    await initFirebaseCloudSync();
+                } catch (e) {
+                    console.error('[SmartGrade Pro] logout/reconnect:', e);
+                }
             }
             appState.isAuthenticated = false;
-            appState.teacherStudentPreview = false;
+            appState.role = 'student';
+            appState.authMethod = 'guest';
+            appState.studentModeType = 'normal';
+            appState.loggedInStudentCode = '';
+            appState.loggedInStudentName = '';
             appState.userEmail = '';
+            appState.teacherStudentPreview = false;
+            sanitizeStudentCache();
             const passInput = document.getElementById('gateTeacherPassInput');
             if (passInput) { passInput.value = ''; passInput.type = 'password'; }
             document.getElementById('gateStudentCodeInput').value = '';
@@ -2898,7 +3051,7 @@
                 if (myStu) {
                     personalStatsBox.classList.remove('hidden'); personalStatsBox.classList.add('flex');
                     document.getElementById('stuBannerScore').textContent = myStu.totalScore.toFixed(2);
-                    document.getElementById('stuBannerRank').textContent = `#${myStu.rank}`;
+                    document.getElementById('stuBannerRank').textContent = `#${myStu.rank || '—'}`;
                     document.getElementById('stuBannerGrade').textContent = `${myStu.grade} (${myStu.passed ? 'ជាប់' : 'ធ្លាក់'})`;
                     document.getElementById('stuBannerGrade').className = `font-mono-code font-extrabold text-sm ${myStu.passed ? 'text-emerald-400' : 'text-rose-400'}`;
                 }
@@ -3026,7 +3179,7 @@
                     quizInputsHTML += `<td class="p-1 bg-cyan-50/20"><input type="number" step="0.5" min="0" max="100" value="${val}" ${!isTeacher ? 'disabled' : ''} onchange="updateStudentQuizScore('${stu.id}', ${qIdx}, this.value)" class="sheet-input ${val < 50 ? 'text-rose-600' : 'text-slate-800'}"></td>`;
                 }
 
-                let rankBadge = `<span class="font-mono-code font-bold text-slate-700">#${stu.rank}</span>`;
+                let rankBadge = `<span class="font-mono-code font-bold text-slate-700">${isTeacher ? `#${stu.rank}` : '—'}</span>`;
                 if (stu.passed && stu.rank === 1) rankBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-800 border border-amber-400 font-mono-code font-extrabold text-xs">🥇 #1</span>`;
                 else if (stu.passed && stu.rank === 2) rankBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 border border-slate-400 font-mono-code font-extrabold text-xs">🥈 #2</span>`;
                 else if (stu.passed && stu.rank === 3) rankBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-200/60 text-orange-900 border border-orange-400 font-mono-code font-extrabold text-xs">🥉 #3</span>`;
@@ -3063,7 +3216,7 @@
                                 <div class="flex items-center gap-1.5 text-[11px] text-slate-500"><span>#${idx + 1}</span><span>•</span><span>ភេទ${stu.gender}</span>${isTeacher ? `<span class="font-mono-code font-bold text-indigo-600">• ${stu.id}</span>` : ''}</div>
                                 <h4 class="font-bold text-sm mt-0.5 ${isFailed ? 'failed-student-strike' : 'text-slate-900'}">${escapeHTML(stu.name)}</h4>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-code font-extrabold bg-amber-100 text-amber-900 border border-amber-300">#${stu.rank}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-code font-extrabold bg-amber-100 text-amber-900 border border-amber-300">${isTeacher ? `#${stu.rank}` : '—'}</span>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
                             <div class="p-1.5 rounded-lg bg-cyan-50 border border-cyan-100"><div class="text-slate-500">Quiz</div><div class="font-mono-code font-bold text-cyan-900">${stu.quizAvg.toFixed(1)}</div></div>
@@ -3100,7 +3253,7 @@
                         <td class="border border-slate-800 py-2 px-2 text-center font-mono-code">${stu.homework.toFixed(1)}</td>
                         <td class="border border-slate-800 py-2 px-2 text-center font-mono-code">${stu.monthly.toFixed(1)}</td>
                         <td class="border border-slate-800 py-2 px-2.5 text-center font-mono-code font-extrabold ${isFailed ? 'text-rose-700' : 'text-indigo-950 bg-indigo-50/50'}">${stu.totalScore.toFixed(2)}</td>
-                        <td class="border border-slate-800 py-2 px-2 text-center font-mono-code font-bold bg-amber-50/40">#${stu.rank}</td>
+                        <td class="border border-slate-800 py-2 px-2 text-center font-mono-code font-bold bg-amber-50/40">${isTeacher ? `#${stu.rank}` : '—'}</td>
                         <td class="border border-slate-800 py-2 px-2 text-center font-mono-code font-extrabold ${isFailed ? 'text-rose-700' : 'text-slate-900'}">${stu.grade}</td>
                         <td class="border border-slate-800 py-2 px-2.5 text-center font-bold ${isFailed ? 'text-rose-700' : 'text-emerald-700'}">${isFailed ? 'ធ្លាក់' : 'ជាប់'}</td>
                     </tr>
@@ -3189,7 +3342,7 @@
                     <div class="flex items-center justify-between text-[11px] text-indigo-200 font-mono-code"><span>EDUKHMER STUDENT CARD</span><span>${activeGradeObj.nameKm} • ខែ${activeMonthObj.nameKm}</span></div>
                     <div class="flex items-center justify-between pt-1">
                         <div><div class="text-xs text-slate-300 font-mono-code">${(isTeacher || isOwnPersonal) ? `ID: ${stu.id}` : `ភេទ${stu.gender}`}</div><h4 class="text-lg font-extrabold ${isFailed ? 'line-through decoration-rose-400 text-rose-200' : 'text-white'}">${escapeHTML(stu.name)}</h4></div>
-                        <div class="text-right"><div class="text-[10px] uppercase text-slate-300">ចំណាត់ថ្នាក់</div><div class="text-2xl font-extrabold font-mono-code text-amber-300">#${stu.rank}</div></div>
+                        <div class="text-right"><div class="text-[10px] uppercase text-slate-300">ចំណាត់ថ្នាក់</div><div class="text-2xl font-extrabold font-mono-code text-amber-300">${stu.rank ? `#${stu.rank}` : '—'}</div></div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 text-center">
@@ -3220,31 +3373,84 @@
             document.getElementById('studentDetailModal').classList.remove('flex');
         };
         window.openChangePasscodeModal = function() {
-            if (!isEffectiveTeacher()) return;
-            document.getElementById('currentTeacherPassInput').value = '';
-            document.getElementById('newTeacherPassInput').value = '';
-            document.getElementById('confirmTeacherPassInput').value = '';
-            document.getElementById('changePasscodeModal').classList.remove('hidden');
-            document.getElementById('changePasscodeModal').classList.add('flex');
+            showToast("សិទ្ធិ Teacher/Admin នៅក្នុងកំណែ Spark ត្រូវបានគ្រប់គ្រងដោយ Firebase Firestore Rules និង Owner Account។", true);
         };
         window.closeChangePasscodeModal = function() {
             document.getElementById('changePasscodeModal').classList.add('hidden');
             document.getElementById('changePasscodeModal').classList.remove('flex');
         };
         window.saveNewTeacherPasscode = async function() {
-            const cur = document.getElementById('currentTeacherPassInput').value.trim();
-            const nextPass = document.getElementById('newTeacherPassInput').value.trim();
-            const confirmPass = document.getElementById('confirmTeacherPassInput').value.trim();
-            if (!checkTeacherPasscode(cur)) { showToast("លេខសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវទេ!", true); return; }
-            if (nextPass.length < 4) { showToast("លេខសម្ងាត់ថ្មីត្រូវមានយ៉ាងតិច ៤ ខ្ទង់!", true); return; }
-            if (nextPass !== confirmPass) { showToast("ការបញ្ជាក់លេខសម្ងាត់ថ្មីមិនដូចគ្នាទេ!", true); return; }
-            try { localStorage.setItem(CUSTOM_PASS_STORAGE_KEY, nextPass); } catch (e) {}
-            cloudTeacherPass = nextPass;
-            if (cloudConnected && db && auth?.currentUser) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'authConfig'), { teacherPasscode: nextPass, updatedAt: Date.now() }); } catch (e) {}
-            }
             window.closeChangePasscodeModal();
-            showToast("បានផ្លាស់ប្ដូរលេខសម្ងាត់គ្រូបង្រៀនដោយជោគជ័យ!");
+            showToast("កំណែ Spark មិនប្រើលេខសម្ងាត់គ្រូ ឬ Custom Claims ទេ។ Owner ជាអ្នកគ្រប់គ្រងសិទ្ធិ។", true);
+        };
+
+        window.openStudentApprovalModal = async function() {
+            if (!isOwnerAccount() || !cloudTeacherAccess) {
+                showToast('មានតែ Owner ប៉ុណ្ណោះដែលអាចអនុម័តគណនីសិស្សបាន។', true);
+                return;
+            }
+            const modal = document.getElementById('studentApprovalModal');
+            const list = document.getElementById('studentApprovalList');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            list.innerHTML = '<div class="py-8 text-center text-slate-400 text-sm">កំពុងទាញបញ្ជីគណនីសិស្ស...</div>';
+            try {
+                const snap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'users'));
+                const students = snap.docs.map(d => ({uid:d.id, ...d.data()}))
+                    .filter(u => u.role === 'student')
+                    .sort((a,b) => String(a.name || '').localeCompare(String(b.name || ''), 'km'));
+                if (!students.length) {
+                    list.innerHTML = '<div class="py-8 text-center text-slate-400 text-sm">មិនទាន់មានគណនីសិស្ស Email នៅឡើយទេ។</div>';
+                    return;
+                }
+                list.innerHTML = students.map(u => `
+                    <div class="rounded-xl border border-slate-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 text-sm">${escapeHTML(u.name || 'សិស្ស')}</div>
+                            <div class="text-xs text-slate-500 break-all">${escapeHTML(u.email || '')}</div>
+                            <div class="text-xs text-slate-600 mt-1">${escapeHTML(u.gradeId || '-')} • កូដ៖ <span class="font-mono-code font-bold">${escapeHTML(u.studentCode || 'មិនបានបញ្ចូល')}</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${u.verified === true
+                                ? '<span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">បានអនុម័ត</span>'
+                                : `<button onclick="approveStudentAccount('${u.uid}')" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">អនុម័ត</button>`}
+                        </div>
+                    </div>`).join('');
+            } catch (err) {
+                console.error('[SmartGrade Pro] Student approval list:', err);
+                list.innerHTML = `<div class="py-8 text-center text-rose-600 text-sm">${escapeHTML(firebaseErrorSummary(err))}</div>`;
+            }
+        };
+
+        window.closeStudentApprovalModal = function() {
+            const modal = document.getElementById('studentApprovalModal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        };
+
+        window.approveStudentAccount = async function(uid) {
+            if (!isOwnerAccount() || !cloudTeacherAccess || !uid) return;
+            try {
+                const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', uid);
+                const userSnap = await getDoc(userRef);
+                if (!userSnap.exists()) throw new Error('រកមិនឃើញគណនីសិស្សនេះទេ។');
+                const profile = userSnap.data();
+                if (profile.role !== 'student' || !profile.gradeId || !profile.studentCode) {
+                    throw new Error('គណនីនេះមិនទាន់មានថ្នាក់ ឬលេខកូដសិស្សគ្រប់គ្រាន់ទេ។');
+                }
+                const code = String(profile.studentCode).trim().toUpperCase();
+                const rosterSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rosters', profile.gradeId));
+                const roster = Array.isArray(rosterSnap.data()?.students) ? rosterSnap.data().students : [];
+                const matched = roster.find(st => String(st.id || '').trim().toUpperCase() === code);
+                if (!matched) throw new Error(`រកមិនឃើញកូដ ${code} ក្នុងបញ្ជី ${profile.gradeId} ទេ។ សូមផ្ទៀងផ្ទាត់មុនអនុម័ត។`);
+                await updateDoc(userRef, {
+                    studentCode: code, verified: true, verifiedAt: Date.now(), verifiedByUid: auth.currentUser.uid
+                });
+                await migrateStudentScoreViewsFromGradebooks();
+                showToast(`បានអនុម័តគណនី ${profile.name || profile.email} រួចរាល់!`);
+                await window.openStudentApprovalModal();
+            } catch (err) {
+                console.error('[SmartGrade Pro] Approve student:', err);
+                showToast(err.message || firebaseErrorSummary(err), true);
+            }
         };
 
         window.addSingleStudentToRoster = async function() {
